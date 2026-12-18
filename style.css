@@ -7,31 +7,31 @@
   --grass:#5d9b2f; --grass-d:#2f6a14; --xp:#80ff20; --lapis:#1b3fb5; --redstone:#b02e26; --diamond:#4aedd9;
   --sb:260px;
   --pix:"Pixelify Sans","VT323",ui-monospace,Consolas,monospace;
+  --text:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   --mono:"VT323",ui-monospace,Consolas,monospace;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:16px}
 body{
-  margin:0;font:17px/1.6 var(--pix);color:var(--ink);
+  margin:0;font:17px/1.65 var(--text);color:var(--ink);
   background-color:#9a9a9a;background-image:url(assets/dirt.png);background-size:64px 64px;
   background-blend-mode:multiply;image-rendering:pixelated;
-  font-variant-ligatures:none;font-feature-settings:"liga" 0,"clig" 0,"calt" 0;
 }
-h1,h2,h3{font-family:var(--pix);line-height:1.2;font-weight:700}
+h1,h2,h3{font-family:var(--pix);line-height:1.2;font-weight:700;font-variant-ligatures:none;font-feature-settings:"liga" 0,"clig" 0,"calt" 0}
 b,strong{font-weight:700}
 
 /* ---------- Sidebar: Fichtenholz + Hotbar-Auswahl ---------- */
 #sidebar{position:fixed;inset:0 auto 0 0;width:var(--sb);z-index:20;padding:18px 12px;overflow:auto;color:#fff;
   background:#c4c4c4 url(assets/planks.png);background-size:64px 64px;background-blend-mode:multiply;image-rendering:pixelated;
   border-right:4px solid #000;box-shadow:inset -4px 0 0 #4a3820}
-#sidebar a{display:block;color:#fff;text-decoration:none;padding:3px 8px;font-size:16px;text-shadow:2px 2px 0 #3f3f3f;border:2px solid transparent}
+#sidebar a{display:block;color:#fff;text-decoration:none;padding:3px 8px;font-size:15px;text-shadow:2px 2px 0 #3f3f3f;border:2px solid transparent}
 #sidebar a:hover{background:rgba(0,0,0,.3)}
 #sidebar a.active{background:rgba(0,0,0,.45);border-color:#fff;outline:2px solid #000;outline-offset:-4px}
 #sidebar ol{list-style:none;margin:12px 0 0;padding:0}
 #sidebar .sep{padding:8px 8px 2px;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--diamond);text-shadow:2px 2px 0 #3f3f3f}
-#sidebar .sub a{padding-left:20px;font-size:15px}
+#sidebar .sub a{padding-left:20px;font-size:14.5px}
 .brand{font:700 28px var(--mono)!important;color:var(--xp)!important;text-shadow:2px 2px 0 #1b3a08!important}
-.brand small{display:block;font:14px var(--pix);color:#fff;text-shadow:2px 2px 0 #3f3f3f;margin-top:2px}
+.brand small{display:block;font:14px var(--text);color:#fff;text-shadow:2px 2px 0 #3f3f3f;margin-top:2px}
 
 /* XP-Leiste */
 .progress{height:14px;margin-top:14px;background:#000;border:2px solid #000;box-shadow:0 0 0 2px #555;position:relative;overflow:hidden}
@@ -65,7 +65,7 @@ section{margin:22px 0 0;padding:20px 26px 24px;background:var(--gui);color:var(-
 h2{color:var(--ink2);font-size:28px;margin:0 0 14px;padding-bottom:8px;border-bottom:4px solid var(--slot)}
 h2::before{content:"";display:inline-block;width:18px;height:18px;margin-right:10px;vertical-align:-1px;
   background:url(assets/grass_side.png);background-size:18px 18px;image-rendering:pixelated;box-shadow:0 0 0 2px #000}
-h3{color:var(--ink2);font-size:20px;margin:26px 0 8px}
+h3{color:#2b2b2b;font-size:23px;margin:26px 0 8px}
 p{margin:.6em 0}
 a{color:var(--lapis)}
 a.dl{white-space:nowrap;font-weight:700;text-decoration:none;border-bottom:2px solid var(--lapis)}
@@ -80,7 +80,7 @@ pre code{background:none;color:inherit;padding:0;border:0;font-size:inherit}
 kbd{display:inline-block;background:#d8d8d8;color:#111;border:2px solid #000;box-shadow:inset -2px -2px 0 #888,inset 2px 2px 0 #fff;padding:0 7px;font:17px var(--mono)}
 
 /* ---------- Buttons ---------- */
-.btn,.copy,#menu-btn{font:16px var(--pix);color:#fff;text-shadow:2px 2px 0 #3f3f3f;cursor:pointer;
+.btn,.copy,#menu-btn{font:600 15px var(--text);color:#fff;text-shadow:2px 2px 0 #3f3f3f;cursor:pointer;
   background:#6f6f6f url(assets/stone.png);background-size:48px 48px;background-blend-mode:multiply;image-rendering:pixelated;
   border:2px solid #000;box-shadow:inset 3px 3px 0 #bdbdbd,inset -3px -3px 0 #3d3d3d;padding:6px 14px}
 .btn:hover,.copy:hover,#menu-btn:hover{background-color:#8f94d8;border-color:#000;box-shadow:inset 3px 3px 0 #d6d9ff,inset -3px -3px 0 #4a4f95}
@@ -89,7 +89,7 @@ kbd{display:inline-block;background:#d8d8d8;color:#111;border:2px solid #000;box
 
 /* ---------- Tabellen = Slots ---------- */
 .table-wrap{overflow-x:auto;margin:14px 0;border:4px solid #000;box-shadow:0 0 0 2px var(--shade)}
-table{border-collapse:collapse;width:100%;font-size:16px;background:#b8b8b8}
+table{border-collapse:collapse;width:100%;font-size:15.5px;background:#b8b8b8}
 th{background:#373737;color:#fff;text-align:left;text-shadow:2px 2px 0 #000;font-weight:700}
 th,td{padding:7px 11px;border:2px solid #7d7d7d;vertical-align:top}
 tr:nth-child(even) td{background:#c6c6c6}
@@ -122,7 +122,7 @@ input[type=checkbox]:checked{background:#8b8b8b url("data:image/svg+xml,%3Csvg x
 .steps>li.done>.step-body{color:#555;text-decoration:line-through}
 ol.steps>li::before{content:counter(s)".";color:var(--grass-d);font-weight:700;min-width:1.4em;margin-top:0}
 ul.steps>li::before{content:"■";color:var(--grass-d);min-width:1.4em;font-size:.8em;margin-top:3px}
-.steps-count{font-size:14px;font-weight:400;color:#fff;background:#373737;border:2px solid #000;padding:1px 8px;margin-left:10px;vertical-align:middle;text-shadow:2px 2px 0 #000;white-space:nowrap}
+.steps-count{font:600 13px var(--text);color:#fff;background:#373737;border:2px solid #000;padding:1px 8px;margin-left:10px;vertical-align:middle;text-shadow:2px 2px 0 #000;white-space:nowrap}
 .step-head{display:flex;align-items:center;gap:10px}
 .step-head>input{margin:0}
 table.track input{margin:0}
@@ -137,14 +137,14 @@ label{cursor:pointer}
 
 /* ---------- Missionen ---------- */
 .mission{padding:0 26px 24px;overflow:hidden}
-.mission-head{display:flex;justify-content:space-between;align-items:center;margin:-0px -26px 18px;padding:14px 26px;color:#fff;
+.mission-head{font-family:var(--pix);font-variant-ligatures:none;display:flex;justify-content:space-between;align-items:center;margin:-0px -26px 18px;padding:14px 26px;color:#fff;
   background:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.25)),url(assets/grass_side.png);background-size:auto,64px 64px;image-rendering:pixelated;
   border-bottom:4px solid #000;text-shadow:2px 2px 0 #1b3a08;font-weight:700;font-size:20px;letter-spacing:.06em}
-.mission-head span:last-child{font-weight:400;font-size:15px;letter-spacing:0}
+.mission-head span:last-child{font:400 15px var(--text);letter-spacing:0}
 .mission h2{border-bottom-color:var(--slot)}
 
 details{margin-top:14px;padding:8px 14px;background:#b0b0b0;border:2px solid #000;box-shadow:inset 2px 2px 0 #fff,inset -2px -2px 0 #6e6e6e}
-summary{cursor:pointer;font-weight:700;color:var(--lapis)}
+summary{cursor:pointer;font-weight:600;color:var(--lapis)}
 details[open] summary{margin-bottom:6px}
 .mono{font-family:var(--mono);font-size:17px;word-break:break-all}
 .small{color:#3a3a3a;font-size:15px}
