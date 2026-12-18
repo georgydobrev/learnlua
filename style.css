@@ -79,3 +79,8 @@ a.dl:hover{background:#e3f1e3}
 .steps>li.done>.step-body{color:var(--mut);text-decoration:line-through}
 ol.steps>li::before{content:counter(s)".";color:var(--green);font-weight:700;min-width:1.2em}
 ul.steps>li::before{content:"•";color:var(--green);font-weight:700;min-width:1.2em}
+
+.step-head{display:flex;align-items:center;gap:10px}
+.step-head>input{transform:scale(1.25);accent-color:var(--green)}
+table.track input{transform:scale(1.2);accent-color:var(--green)}
+table.track tr.done-row td:not(:first-child){color:var(--mut);text-decoration:line-through}
