@@ -4,6 +4,22 @@
   const state = load();
   const boxes = [...document.querySelectorAll('input[type=checkbox][data-id]')];
 
+
+  // Step checkboxes for every numbered list (saved locally)
+  const SEL = 'main section[id] ol, #install ul, #server ul';
+  document.querySelectorAll(SEL).forEach(ol => {
+    const sec = ol.closest('section'); const idx = [...sec.querySelectorAll(SEL)].indexOf(ol);
+    ol.classList.add('steps');
+    [...ol.children].forEach((li, i) => {
+      const id = `step-${sec.id}-${idx}-${i}`;
+      const body = document.createElement('div'); body.className = 'step-body';
+      while (li.firstChild) body.appendChild(li.firstChild);
+      const cb = document.createElement('input'); cb.type = 'checkbox'; cb.dataset.id = id;
+      cb.setAttribute('aria-label', 'Schritt erledigt');
+      li.append(cb, body);
+      boxes.push(cb);
+    });
+  });
   boxes.forEach(b => { b.checked = !!state[b.dataset.id]; });
   function sync(id, val) { boxes.filter(b => b.dataset.id === id).forEach(b => b.checked = val); }
 
@@ -44,6 +60,16 @@
       update();
     }
   });
+  const marks = () => document.querySelectorAll('.steps > li').forEach(li => li.classList.toggle('done', li.querySelector(':scope > input').checked));
+  const counts = () => document.querySelectorAll('main section').forEach(sec => {
+    const st = [...sec.querySelectorAll('.steps > li > input')]; if (!st.length) return;
+    const h = sec.querySelector('h2'); let c = h.querySelector('.steps-count');
+    if (!c) { c = document.createElement('span'); c.className = 'steps-count'; h.appendChild(c); }
+    c.textContent = `${st.filter(x => x.checked).length}/${st.length} Schritte`;
+  });
+  boxes.forEach(b => b.addEventListener('change', () => { marks(); counts(); }));
+  document.getElementById('reset').addEventListener('click', () => setTimeout(() => { marks(); counts(); }));
+  marks(); counts();
   update();
 
   // Copy buttons on code blocks
