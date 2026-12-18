@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programmieren lernen mit ComputerCraft</title>
+<meta name="description" content="Selbstlern-Kurs: Lua programmieren mit ComputerCraft in Minecraft. Installieren, ausprobieren, sieben Missionen meistern.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<button id="menu-btn" aria-label="Menü">☰</button>
+
+<nav id="sidebar">
+  <a class="brand" href="#start">&gt; lua_<small>ComputerCraft lernen</small></a>
+  <div class="progress"><div id="bar"></div></div>
+  <p id="bar-text">0 von 0 erledigt</p>
+  <ol>
+    <li><a href="#start">0 · So geht's</a></li>
+    <li><a href="#install">1 · Installieren</a></li>
+    <li><a href="#erste-stunde">2 · Erste Stunde</a></li>
+    <li><a href="#vscode">3 · VS Code</a></li>
+    <li><a href="#lua">4 · Lua-Spickzettel</a></li>
+    <li><a href="#cc">5 · CC-Spickzettel</a></li>
+    <li><a href="#fehler">6 · Fehler finden</a></li>
+    <li><a href="#fahrplan">7 · Fahrplan</a></li>
+    <li class="sep">8 · Missionen</li>
+    <li class="sub"><a href="#m1">Mission 1 · Passwort-Tür</a></li>
+    <li class="sub"><a href="#m2">Mission 2 · Tunnel-Turtle</a></li>
+    <li class="sub"><a href="#m3">Mission 3 · Farm</a></li>
+    <li class="sub"><a href="#m4">Mission 4 · Info-Monitor</a></li>
+    <li class="sub"><a href="#m5">Mission 5 · Fernsteuerung</a></li>
+    <li class="sub"><a href="#m6">Mission 6 · Echte Daten</a></li>
+    <li class="sub"><a href="#m7">Mission 7 · Aufnahmeprüfung</a></li>
+    <li><a href="#github">9 · GitHub</a></li>
+    <li><a href="#server">10 · Eigener Server</a></li>
+    <li><a href="#checkliste">Checkliste</a></li>
+  </ol>
+</nav>
+
+<main>
+
+<header class="hero" id="start">
+  <h1>Programmieren lernen<br>mit ComputerCraft</h1>
+  <p class="lead">Ein Selbstlern-Kurs: Installieren, Ausprobieren, Missionen meistern.</p>
+  <p class="tags">Lua · Turtles · Redstone · Monitore · Netzwerke · GitHub · eigener Server</p>
+  <div class="crt"><span>&gt; lua_</span></div>
+</header>
+
+<section>
+  <h2>0 · So benutzt du diese Seite</h2>
+  <p>ComputerCraft ist ein Mod für Minecraft. Er bringt <b>echte, programmierbare Computer</b> und kleine <b>Roboter (Turtles)</b> ins Spiel. Du schreibst Programme in der Sprache <b>Lua</b>, und sie wirken sofort in deiner Welt: Türen gehen auf, Roboter graben Tunnel, Farmen ernten von selbst.</p>
+  <p>Der Kurs ist so aufgebaut, dass du <b>ohne Hilfe</b> vorankommst:</p>
+  <ul>
+    <li><b>Teil 1–3</b> bringen alles zum Laufen. Danach hast du ein echtes Entwickler-Setup.</li>
+    <li><b>Teil 4–6</b> sind Nachschlagewerk. Du musst sie nicht auswendig lernen, sondern schlägst nach, wenn du etwas brauchst.</li>
+    <li><b>Teil 8</b> enthält die Missionen. Jede baut auf der vorherigen auf. Mach sie der Reihe nach.</li>
+    <li><b>Lösungshinweise</b> stehen unter jeder Mission. Schau erst rein, wenn du mindestens 20 Minuten selbst probiert hast. Selbst herausfinden ist der eigentliche Lernerfolg.</li>
+  </ul>
+  <div class="note warn">
+    <b>Drei Regeln für schnelles Lernen</b>
+    <p><b>1. Tippe den Code selbst ab</b>, nicht kopieren. Dein Gehirn lernt beim Tippen mit.</p>
+    <p><b>2. Ändere immer etwas.</b> Wenn ein Programm läuft: Was passiert, wenn du die Zahl änderst? Wenn du eine Zeile löschst?</p>
+    <p><b>3. Fehler sind normal.</b> Profis sehen jeden Tag Dutzende Fehlermeldungen. Lies sie. Sie sagen dir fast immer, wo das Problem ist.</p>
+  </div>
+  <p class="small">Dein Fortschritt (Häkchen bei Aufgaben und Meilensteinen) wird nur in deinem Browser gespeichert.</p>
+</section>
+
+<section id="install">
+  <h2>1 · Was du brauchst und wie du es installierst</h2>
+  <div class="table-wrap"><table>
+    <tr><th>Was</th><th>Wofür</th><th>Pflicht?</th><th>Kosten</th></tr>
+    <tr><td><b>Minecraft Java Edition</b></td><td>Das Spiel. Wichtig: Java, nicht Bedrock</td><td>ja</td><td>einmalig (ca. 30 €)</td></tr>
+    <tr><td><b>Prism Launcher</b></td><td>Startet Minecraft mit Mods, verwaltet Versionen</td><td>ja</td><td>kostenlos</td></tr>
+    <tr><td><b>Fabric</b> + <b>Fabric API</b></td><td>Mod-Grundlage (wird im Launcher ausgewählt)</td><td>ja</td><td>kostenlos</td></tr>
+    <tr><td><b>CC: Tweaked</b></td><td>Der ComputerCraft-Mod</td><td>ja</td><td>kostenlos</td></tr>
+    <tr><td><b>VS Code</b></td><td>Profi-Editor zum Programmieren</td><td>empfohlen</td><td>kostenlos</td></tr>
+    <tr><td><b>GitHub Desktop</b> + Konto</td><td>Code sichern, mit Freunden teilen</td><td>ab Mission 2</td><td>kostenlos</td></tr>
+    <tr><td><b>CraftOS-PC</b></td><td>ComputerCraft ohne Minecraft testen</td><td>optional</td><td>kostenlos</td></tr>
+  </table></div>
+
+  <h3>Schritt 1: Minecraft Java Edition</h3>
+  <ol>
+    <li>Auf <b>minecraft.net</b> die Edition „Java &amp; Bedrock für PC“ kaufen (oder prüfen, ob du sie schon hast).</li>
+    <li>Du brauchst dafür ein <b>Microsoft-Konto</b>. Merke dir die Anmeldedaten.</li>
+  </ol>
+
+  <h3>Schritt 2: Prism Launcher installieren</h3>
+  <ol>
+    <li>Auf <b>prismlauncher.org</b> die Version für dein Betriebssystem herunterladen und installieren.</li>
+    <li>Beim ersten Start: <b>Konten → Microsoft-Konto hinzufügen</b> und anmelden.</li>
+    <li>Java wird meist automatisch mitinstalliert. Falls der Launcher fragt: die empfohlene Version nehmen.</li>
+  </ol>
+
+  <h3>Schritt 3: Instanz mit ComputerCraft anlegen</h3>
+  <ol>
+    <li>Im Hauptfenster des Prism Launchers ist <b>ganz oben links</b> eine Werkzeugleiste. Dort auf <b>„Instanz hinzufügen“</b> klicken (englisch: <b>„Add Instance“</b>, Symbol mit einem Plus).</li>
+    <li>Name: z. B. <b>ComputerCraft</b>. Als Version die <b>neueste Minecraft-Version</b> wählen.</li>
+    <li>Unten rechts bei <b>Mod-Loader</b>: <b>Fabric</b> auswählen. Dann <b>OK</b>.</li>
+    <li>Im Prism Launcher die neue Instanz (Kachel in der Mitte) <b>einmal anklicken</b>. In der Leiste rechts auf <b>„Bearbeiten“</b> (englisch: „Edit“) klicken, links <b>„Mods“</b> wählen, dann rechts <b>„Mods herunterladen“</b> („Download mods“).</li>
+    <li>Nach <b>CC: Tweaked</b> suchen und auswählen. Dann nach <b>Fabric API</b> suchen und auswählen. <b>Überprüfen und bestätigen</b>.</li>
+    <li>Falls CC: Tweaked für die neueste Version noch nicht existiert: Instanz mit einer etwas älteren Minecraft-Version neu anlegen. Der Launcher zeigt, welche Versionen passen.</li>
+  </ol>
+
+  <h3>Schritt 4: Die Welt</h3>
+  <ol>
+    <li>Im <b>Prism Launcher</b> die Instanz „ComputerCraft“ anklicken und in der Leiste rechts auf <b>„Starten“</b> („Launch“) klicken, oder die Kachel doppelt anklicken. Minecraft öffnet sich mit allen Mods.</li>
+    <li>Im Minecraft-Hauptmenü: <b>Einzelspieler → Neue Welt erstellen</b>.</li>
+    <li>Spielmodus <b>Kreativ</b>, <b>Cheats erlauben: AN</b>. Für den Anfang ist eine <b>flache Welt</b> (Welttyp „Flachland“) super übersichtlich.</li>
+    <li>In der Welt: Inventar öffnen (<kbd>E</kbd>), Suche anklicken, „computer“ oder „turtle“ eintippen. Alle ComputerCraft-Teile sind da.</li>
+  </ol>
+
+  <h3>Schritt 5: Werkzeuge für später</h3>
+  <ul>
+    <li><b>VS Code</b> von code.visualstudio.com. Danach unter „Erweiterungen“ die Erweiterung <b>Lua</b> installieren. Sie markiert Fehler, bevor du das Spiel startest. Suche im Marktplatz auch nach „ComputerCraft“, dort gibt es Erweiterungen mit Autovervollständigung für die Turtle-Befehle.</li>
+    <li><b>GitHub Desktop</b> von desktop.github.com und ein kostenloses Konto auf github.com.</li>
+    <li>Optional <b>CraftOS-PC</b> von craftos-pc.cc: ein ComputerCraft-Computer als normales Programm. Praktisch, wenn Minecraft gerade nicht läuft.</li>
+  </ul>
+  <label class="check milestone"><input type="checkbox" data-id="ms-setup"> <span>Meilenstein: Minecraft + Prism + CC: Tweaked laufen</span></label>
+</section>
+
+<section id="erste-stunde">
+  <h2>2 · Deine erste Stunde im Spiel</h2>
+  <h3>Der erste Computer</h3>
+  <p>Ein <b>Computer</b> ist in ComputerCraft ein Block, der wie ein kleiner echter PC funktioniert: Er hat Bildschirm, Tastatur und Speicher, führt deine Lua-Programme aus und kann über Redstone, Kabel oder Funk Dinge in der Welt steuern.</p>
+  <ol>
+    <li>Einen <b>Advanced Computer</b> (golden, kann Farben) auf den Boden stellen und <b>rechtsklicken</b>.</li>
+    <li>Du siehst eine Eingabezeile <code>&gt;</code>. Tippe <code>help</code> und Enter.</li>
+    <li>Tippe <code>lua</code>. Jetzt kannst du Lua-Befehle direkt ausprobieren. Probiere <code>print("Hello World")</code> und <code>2 + 3 * 4</code>. Mit <code>exit()</code> kommst du wieder raus.</li>
+    <li>Tippe <code>label set Hub</code>. Jetzt hat der Computer einen Namen und <b>behält seine Programme</b>, auch wenn du ihn abbaust.</li>
+    <li>Tippe <code>id</code>. Merk dir die Nummer, du brauchst sie in Teil 3.</li>
+  </ol>
+
+  <h3>Dein erstes Programm</h3>
+  <p>Tippe <code>edit hello</code>. Ein Editor öffnet sich. Schreib:</p>
+  <pre><code>print("Hi! What is your name?")
+local name = read()
+print("Welcome, " .. name .. "!")</code></pre>
+  <p>Drücke <kbd>Strg</kbd>, wähle mit den Pfeiltasten <b>Save</b>, Enter. Dann <kbd>Strg</kbd> → <b>Exit</b>. Starte das Programm mit <code>hello</code>.</p>
+
+  <h3>Die erste Turtle</h3>
+  <p>Eine <b>Turtle</b> ist ein Computer auf Rädern: ein kleiner Roboter, der sich bewegen, Blöcke abbauen und setzen, Gegenstände tragen und alles erledigen kann, was du ihm per Lua-Programm befiehlst.</p>
+  <ol>
+    <li>Eine <b>Mining Turtle</b> (Turtle mit Spitzhacke) platzieren und rechtsklicken.</li>
+    <li>Turtles brauchen <b>Treibstoff</b>: Leg Kohle in das Inventar der Turtle (rechts im Fenster), tippe <code>refuel all</code>. Ein Stück Kohle reicht für 80 Schritte.</li>
+    <li>Tippe <code>lua</code> und dann nacheinander: <code>turtle.forward()</code>, <code>turtle.turnLeft()</code>, <code>turtle.dig()</code>, <code>turtle.up()</code>. Schau zu, wie sie sich bewegt!</li>
+    <li>Gib auch ihr einen Namen: <code>label set Digger</code>.</li>
+  </ol>
+
+  <h3>Wichtige Tastenkürzel</h3>
+  <div class="table-wrap"><table>
+    <tr><th>Taste</th><th>Wirkung</th></tr>
+    <tr><td><kbd>Strg</kbd> + <kbd>T</kbd> (halten)</td><td>Laufendes Programm abbrechen. Dein Notfallknopf!</td></tr>
+    <tr><td><kbd>Strg</kbd> + <kbd>R</kbd> (halten)</td><td>Computer neu starten</td></tr>
+    <tr><td><kbd>Strg</kbd> + <kbd>S</kbd> (halten)</td><td>Computer ausschalten</td></tr>
+    <tr><td><kbd>Strg</kbd> (im Editor)</td><td>Menü: Save, Run, Exit</td></tr>
+    <tr><td><kbd>Pfeil hoch</kbd></td><td>Letzten Befehl wiederholen</td></tr>
+    <tr><td><kbd>Tab</kbd></td><td>Befehl oder Dateiname automatisch ergänzen</td></tr>
+  </table></div>
+
+  <h3>Nützliche Befehle in der Konsole</h3>
+  <div class="table-wrap"><table>
+    <tr><th>Befehl</th><th>Was er macht</th></tr>
+    <tr><td><code>ls</code></td><td>Dateien anzeigen</td></tr>
+    <tr><td><code>edit name</code></td><td>Programm „name“ bearbeiten oder neu anlegen</td></tr>
+    <tr><td><code>rm name</code> / <code>cp a b</code> / <code>mv a b</code></td><td>Löschen / kopieren / umbenennen</td></tr>
+    <tr><td><code>startup.lua</code></td><td>Ein Programm mit diesem Namen startet automatisch beim Hochfahren</td></tr>
+    <tr><td><code>wget URL name</code></td><td>Datei aus dem Internet laden (z. B. von GitHub)</td></tr>
+  </table></div>
+  <label class="check milestone"><input type="checkbox" data-id="ms-hello"> <span>Meilenstein: Erstes Programm geschrieben (hello)</span></label>
+</section>
+
+<section id="vscode">
+  <h2>3 · Profi-Arbeitsweise: VS Code statt Spiel-Editor</h2>
+  <p>Der Editor im Spiel ist klein und unbequem. Profis schreiben Code in einem richtigen Editor. Das geht auch hier, denn jeder Computer im Spiel speichert seine Dateien als <b>ganz normale Dateien</b> auf deiner Festplatte.</p>
+  <h3>So findest du den Ordner deines Computers</h3>
+  <ol>
+    <li>Im Prism Launcher: Rechtsklick auf die Instanz → <b>Ordner</b> (bzw. „Instanzordner öffnen“).</li>
+    <li>Dort weiter: <code>minecraft/saves/&lt;Weltname&gt;/computercraft/computer/&lt;ID&gt;/</code></li>
+    <li>Die <b>ID</b> ist die Zahl, die dir der Befehl <code>id</code> angezeigt hat.</li>
+    <li>Öffne diesen Ordner in VS Code: <b>Datei → Ordner öffnen</b>.</li>
+  </ol>
+  <p>Wenn du jetzt in VS Code eine Datei <code>tunnel.lua</code> speicherst, ist sie <b>sofort</b> im Spiel verfügbar. Einfach im Computer <code>tunnel</code> tippen.</p>
+  <div class="note tip"><b>Tipp</b><p>Lege dir einen Ordner <b>cc-programs</b> an (z. B. in Dokumente), in dem du alle Programme sammelst. Diesen Ordner machst du ab Mission 2 zu einem GitHub-Repository (Teil 9). Ins Spiel bringst du Programme dann per Kopieren oder per <code>wget</code>.</p></div>
+  <div class="note warn"><b>Wichtig</b><p>Ordner und Dateien gibt es erst, wenn der Computer mindestens eine Datei hat. Leg also im Spiel zuerst eine Datei an (z. B. <code>edit test</code>, speichern).</p></div>
+  <label class="check milestone"><input type="checkbox" data-id="ms-vscode"> <span>Meilenstein: VS Code mit dem Computer-Ordner verbunden</span></label>
+</section>
+
+<section id="lua">
+  <h2>4 · Lua-Spickzettel</h2>
+  <h3>Variablen und Ausgabe</h3>
+  <pre><code>local health = 20            -- number
+local name = "Steve"         -- text (string)
+local hasSword = true        -- boolean (true/false)
+print("Hello " .. name)      -- .. joins texts
+print("Health: " .. health)
+-- Two dashes: a comment the computer ignores</code></pre>
+  <h3>Eingabe und Umwandlung</h3>
+  <pre><code>write("How many blocks? ")
+local amount = tonumber(read())   -- read() gives text; tonumber makes a number</code></pre>
+  <h3>Bedingungen</h3>
+  <pre><code>if health &gt; 15 then
+  print("Healthy!")
+elseif health &gt; 5 then
+  print("Careful!")
+else
+  print("Danger!")
+end
+-- Compare: ==  ~= (not equal)  &lt;  &gt;  &lt;=  &gt;=     Combine: and  or  not</code></pre>
+  <h3>Schleifen</h3>
+  <pre><code>for i = 1, 10 do         -- counts from 1 to 10
+  print(i)
+end
+
+while turtle.detect() do -- repeat while something is in front
+  turtle.dig()
+end
+
+while true do            -- endless loop (stop with Ctrl+T)
+  sleep(1)
+end</code></pre>
+  <h3>Funktionen</h3>
+  <pre><code>local function square(x)
+  return x * x
+end
+print(square(7))   -- 49</code></pre>
+  <h3>Tabellen (Listen)</h3>
+  <pre><code>local ores = {"Coal", "Iron", "Gold"}
+print(ores[1])               -- Coal  (Lua counts from 1!)
+print(#ores)                 -- 3 = length of the list
+for i, ore in ipairs(ores) do
+  print(i .. ": " .. ore)
+end
+
+local player = {name = "Alex", points = 12}
+print(player.name)           -- Alex</code></pre>
+</section>
+
+<section id="cc">
+  <h2>5 · ComputerCraft-Spickzettel</h2>
+  <h3>Turtle: Bewegung und Abbauen</h3>
+  <div class="table-wrap"><table>
+    <tr><th>Befehl</th><th>Wirkung</th></tr>
+    <tr><td><code>turtle.forward()</code> / <code>back()</code> / <code>up()</code> / <code>down()</code></td><td>Ein Feld bewegen. Gibt true oder false zurück</td></tr>
+    <tr><td><code>turtle.turnLeft()</code> / <code>turnRight()</code></td><td>Drehen</td></tr>
+    <tr><td><code>turtle.dig()</code> / <code>digUp()</code> / <code>digDown()</code></td><td>Block abbauen (vorne / oben / unten)</td></tr>
+    <tr><td><code>turtle.detect()</code> / <code>detectUp()</code> / <code>detectDown()</code></td><td>Ist dort ein Block? true/false</td></tr>
+    <tr><td><code>turtle.inspect()</code> (auch Up/Down)</td><td>Welcher Block? Liefert ok, daten</td></tr>
+    <tr><td><code>turtle.place()</code> / <code>placeDown()</code></td><td>Block aus dem gewählten Slot setzen</td></tr>
+    <tr><td><code>turtle.select(n)</code></td><td>Inventar-Slot 1–16 auswählen</td></tr>
+    <tr><td><code>turtle.getItemCount(n)</code></td><td>Wie viele Gegenstände in Slot n</td></tr>
+    <tr><td><code>turtle.drop()</code> / <code>suck()</code> (auch Up/Down)</td><td>In Truhe legen / aus Truhe nehmen</td></tr>
+    <tr><td><code>turtle.getFuelLevel()</code></td><td>Treibstoffstand (Zahl oder „unlimited“)</td></tr>
+    <tr><td><code>turtle.refuel()</code></td><td>Gewählten Slot als Treibstoff verbrennen</td></tr>
+  </table></div>
+  <h3>Redstone</h3>
+  <pre><code>redstone.setOutput("left", true)          -- sides: left right front back top bottom
+local isOn = redstone.getInput("back")    -- is there a signal?</code></pre>
+  <h3>Peripherie (Monitor, Truhe, Modem)</h3>
+  <pre><code>local mon = peripheral.find("monitor")     -- find a monitor (must be attached)
+mon.clear()
+mon.setCursorPos(1, 1)
+mon.setTextColor(colors.lime)
+mon.setTextScale(2)                         -- 0.5 to 5
+mon.write("Hello")
+
+local chest = peripheral.find("inventory") -- chest next to the computer
+for slot, item in pairs(chest.list()) do
+  print(item.name .. " x" .. item.count)
+end</code></pre>
+  <h3>Netzwerk (rednet) und Internet (http)</h3>
+  <pre><code>peripheral.find("modem", rednet.open)   -- turn on the modem (attach a Wireless Modem!)
+rednet.broadcast("hello")               -- send to everyone
+rednet.send(5, "hello")                 -- send to computer with ID 5
+local id, message = rednet.receive()    -- wait until something arrives
+
+local response = http.get("https://example.com")
+print(response.readAll())</code></pre>
+  <h3>Zeit und System</h3>
+  <pre><code>sleep(2)                                    -- wait 2 seconds
+print(os.day())                             -- in-game day
+print(textutils.formatTime(os.time(), true)) -- in-game time, e.g. 14:30
+print(os.getComputerID())                   -- this computer's ID
+term.clear()  term.setCursorPos(1, 1)       -- clear the screen</code></pre>
+</section>
+
+<section id="fehler">
+  <h2>6 · Fehlermeldungen lesen und Fehler finden</h2>
+  <p>Eine Fehlermeldung sieht zum Beispiel so aus:</p>
+  <pre><code>tunnel.lua:7: attempt to call field 'forwrd' (a nil value)</code></pre>
+  <p>Lies sie von links nach rechts: <b>Datei</b> (tunnel.lua) · <b>Zeile</b> (7) · <b>Problem</b> (es gibt keine Funktion „forwrd“). Ein Tippfehler!</p>
+  <div class="table-wrap"><table>
+    <tr><th>Meldung</th><th>Bedeutet meistens</th><th>Lösung</th></tr>
+    <tr><td><code>attempt to call ... (a nil value)</code></td><td>Funktion falsch geschrieben oder gibt es nicht</td><td>Schreibweise prüfen, Groß-/Kleinschreibung!</td></tr>
+    <tr><td><code>attempt to index ... (a nil value)</code></td><td>Etwas ist leer, z. B. kein Monitor gefunden</td><td>Ist das Gerät wirklich angeschlossen?</td></tr>
+    <tr><td><code>'end' expected</code></td><td>Ein end fehlt</td><td>Jedes if/for/while/function braucht ein end</td></tr>
+    <tr><td><code>attempt to compare number with nil</code></td><td>Variable hat keinen Wert, oft durch tonumber()</td><td>Eingabe prüfen: war es wirklich eine Zahl?</td></tr>
+    <tr><td><code>attempt to concatenate ... nil</code></td><td>Mit .. etwas Leeres verbunden</td><td>Wert vorher ausgeben und prüfen</td></tr>
+    <tr><td><code>No such program</code></td><td>Programmname falsch oder Datei fehlt</td><td>Mit ls nachsehen</td></tr>
+    <tr><td>Turtle bewegt sich nicht</td><td>Kein Treibstoff oder Weg blockiert</td><td>getFuelLevel() prüfen, dig() vor forward()</td></tr>
+  </table></div>
+  <h3>Die Detektiv-Methode</h3>
+  <ol>
+    <li><b>Lesen:</b> Welche Zeile? Was steht in der Meldung?</li>
+    <li><b>Vermuten:</b> Was könnte falsch sein? Schreib deine Vermutung auf.</li>
+    <li><b>Nachsehen:</b> Füge <code>print("Value: " .. tostring(variable))</code> ein, um zu sehen, was wirklich drinsteht.</li>
+    <li><b>Klein machen:</b> Funktioniert ein Teil allein? Dann Stück für Stück erweitern.</li>
+    <li><b>Erklären:</b> Erkläre den Code laut, Zeile für Zeile, jemand anderem oder einem Gummi-Entchen. Oft fällt der Fehler dabei auf.</li>
+  </ol>
+</section>
+
+<section id="fahrplan">
+  <h2>7 · Dein Fahrplan: was wann</h2>
+  <p>Rechne mit <b>2–3 Sitzungen pro Woche</b> à 45–60 Minuten. Wenn du schneller bist: super. Wenn du länger brauchst: auch völlig in Ordnung.</p>
+  <div class="table-wrap"><table>
+    <tr><th>Woche</th><th>Was du tust</th><th>Ergebnis</th></tr>
+    <tr><td>1</td><td>Teil 1–3: installieren, erste Stunde, VS Code einrichten. Teil 4 überfliegen</td><td>Setup läuft, erstes Programm</td></tr>
+    <tr><td>1–2</td><td><b>Mission 1</b>: Passwort-Tür</td><td>Tür mit Passwort</td></tr>
+    <tr><td>2–3</td><td><b>Mission 2</b>: Tunnel-Turtle. GitHub einrichten (Teil 9)</td><td>Roboter gräbt, Code auf GitHub</td></tr>
+    <tr><td>3–4</td><td><b>Mission 3</b>: Automatische Farm</td><td>Farm läuft allein</td></tr>
+    <tr><td>5</td><td><b>Mission 4</b>: Info-Monitor</td><td>Eigenes Dashboard</td></tr>
+    <tr><td>6–7</td><td><b>Mission 5</b>: Fernsteuerung per Funk</td><td>Steuerung per Taschencomputer</td></tr>
+    <tr><td>8–9</td><td><b>Mission 6</b>: Daten aus dem Internet / eigenes Projekt</td><td>Echte Daten im Spiel</td></tr>
+    <tr><td>10+</td><td><b>Mission 7</b>: Aufnahmeprüfung für deinen Server (Teil 10)</td><td>Rätsel-Parcours</td></tr>
+  </table></div>
+  <div class="note warn"><b>Nach jeder Sitzung (2 Minuten)</b>
+    <p>Schreib in eine Datei <code>tagebuch.md</code> drei Sätze: <b>Was habe ich geschafft? Wo hing ich fest? Was mache ich als Nächstes?</b></p>
+    <p>So weißt du beim nächsten Mal sofort, wo du weitermachst, und siehst nach ein paar Wochen, wie viel du gelernt hast.</p></div>
+</section>
+
+<!-- ============ MISSIONEN ============ -->
+
+<section id="m1" class="mission">
+  <div class="mission-head"><span>MISSION 1</span><span>Dauer: 1–2 Sitzungen</span></div>
+  <h2>Die Passwort-Tür</h2>
+  <p><b>Ziel:</b> Eine Tür öffnet sich nur, wenn jemand am Computer das richtige Passwort eingibt.</p>
+  <p><b>Du lernst:</b> Variablen, Eingabe mit <code>read()</code>, Bedingungen (<code>if</code>), Redstone-Ausgabe.</p>
+  <h3>So gehst du vor</h3>
+  <ol>
+    <li>Bau eine <b>Eisentür</b> (die geht nur mit Redstone auf). Stell den Computer so, dass seine <b>linke</b> Seite die Tür berührt.</li>
+    <li>Probier in der Lua-Konsole: <code>redstone.setOutput("left", true)</code>. Geht die Tür auf? Wenn nicht: andere Seite probieren.</li>
+    <li>Schreib das Programm <code>door.lua</code> (Grundgerüst unten).</li>
+    <li>Benenne es in <code>startup.lua</code> um. Dann läuft es automatisch, sobald der Computer startet.</li>
+  </ol>
+  <pre><code>local password = "secret"
+
+term.clear()
+term.setCursorPos(1, 1)
+write("Password: ")
+local input = read("*")        -- "*" hides what you type
+
+if input == password then
+  print("Access granted!")
+  redstone.setOutput("left", true)
+  sleep(3)
+  redstone.setOutput("left", false)
+else
+  print("Wrong!")
+  sleep(2)
+end</code></pre>
+  <h3>Aufgaben</h3>
+  <ul class="tasks">
+    <li><label><input type="checkbox" data-id="m1-a1"> <span><b>A1:</b> Nach dem Ende soll das Programm wieder von vorn beginnen. Tipp: eine Endlosschleife um alles.</span></label></li>
+    <li><label><input type="checkbox" data-id="m1-a2"> <span><b>A2:</b> Nach 3 falschen Versuchen ist die Tür 30 Sekunden gesperrt. Zeig einen Countdown an.</span></label></li>
+    <li><label><input type="checkbox" data-id="m1-a3"> <span><b>A3:</b> Mehrere Spieler: jeder hat ein eigenes Passwort und wird mit Namen begrüßt. Tipp: Tabelle <code>{alex = "123", sam = "abc"}</code>.</span></label></li>
+    <li><label><input type="checkbox" data-id="m1-pro"> <span><b>Profi:</b> Andere Spieler können dein Programm mit Strg+T abbrechen. Finde heraus, wie <code>os.pullEvent = os.pullEventRaw</code> das verhindert und warum.</span></label></li>
+  </ul>
+  <details><summary>Lösungshinweise (erst nach 20 Minuten Selbstversuch!)</summary>
+    <ul>
+      <li><b>A1:</b> Alles in <code>while true do … end</code> packen.</li>
+      <li><b>A2:</b> Eine Variable <code>failures = 0</code> außerhalb der Schleife. Bei Fehler <code>failures = failures + 1</code>. Countdown: <code>for i = 30, 1, -1 do print(i) sleep(1) end</code>.</li>
+      <li><b>A3:</b> <code>if passwords[name] == input then</code></li>
+    </ul>
+  </details>
+  <label class="check milestone"><input type="checkbox" data-id="ms-m1"> <span>Meilenstein: Mission 1 geschafft</span></label>
+</section>
+
+<section id="m2" class="mission">
+  <div class="mission-head"><span>MISSION 2</span><span>Dauer: 2–3 Sitzungen</span></div>
+  <h2>Die Tunnel-Turtle</h2>
+  <p><b>Ziel:</b> Die Turtle gräbt einen Tunnel mit einer Länge, die du beim Start angibst, und kommt danach zurück.</p>
+  <p><b>Du lernst:</b> Schleifen, Funktionen, Programm-Parameter, Treibstoff prüfen, mit Hindernissen umgehen.</p>
+  <h3>So gehst du vor</h3>
+  <ol>
+    <li>Turtle betanken (<code>refuel all</code>).</li>
+    <li>Programm <code>tunnel.lua</code> schreiben. Aufruf später: <code>tunnel 15</code>.</li>
+    <li>Teste erst mit kurzen Tunneln (3–5 Blöcke).</li>
+    <li>Wenn es läuft: Code auf GitHub hochladen (Teil 9).</li>
+  </ol>
+  <pre><code>local args = {...}                        -- arguments from the command line
+local length = tonumber(args[1]) or 10    -- default: 10
+
+local function moveForward()
+  while turtle.detect() do turtle.dig() end  -- also gravel/sand that falls down
+  turtle.forward()
+end
+
+local fuel = turtle.getFuelLevel()
+if fuel ~= "unlimited" and fuel &lt; length * 2 then
+  print("Not enough fuel!")
+  return
+end
+
+for i = 1, length do
+  moveForward()
+  turtle.digUp()
+end
+
+turtle.turnLeft()
+turtle.turnLeft()
+for i = 1, length do turtle.forward() end
+print("Tunnel done: " .. length .. " blocks")</code></pre>
+  <h3>Aufgaben</h3>
+  <ul class="tasks">
+    <li><label><input type="checkbox" data-id="m2-a1"> <span><b>A1:</b> Der Tunnel soll 3 Blöcke hoch sein statt 2.</span></label></li>
+    <li><label><input type="checkbox" data-id="m2-a2"> <span><b>A2:</b> Alle 8 Blöcke eine Fackel setzen. Fackeln liegen in Slot 16. Tipp: <code>i % 8 == 0</code> und <code>turtle.placeUp()</code>?</span></label></li>
+    <li><label><input type="checkbox" data-id="m2-a3"> <span><b>A3:</b> Ist das Inventar voll, fährt die Turtle zurück und leert es in eine Truhe am Start.</span></label></li>
+    <li><label><input type="checkbox" data-id="m2-pro"> <span><b>Profi:</b> Ein 3×3-Tunnel. Überlege zuerst auf Papier, welchen Weg die Turtle fahren muss.</span></label></li>
+  </ul>
+  <details><summary>Lösungshinweise (erst nach 20 Minuten Selbstversuch!)</summary>
+    <ul>
+      <li><b>A2:</b> <code>if i % 8 == 0 then turtle.select(16) turtle.placeUp() turtle.select(1) end</code>. Achtung: Oben muss vorher frei sein.</li>
+      <li><b>A3:</b> Zähle die Schritte, die du gegangen bist. Prüfe mit <code>turtle.getItemCount(15) &gt; 0</code>, ob das Inventar fast voll ist.</li>
+    </ul>
+  </details>
+  <label class="check milestone"><input type="checkbox" data-id="ms-m2"> <span>Meilenstein: Mission 2 geschafft</span></label>
+</section>
+
+<section id="m3" class="mission">
+  <div class="mission-head"><span>MISSION 3</span><span>Dauer: ein Wochenende</span></div>
+  <h2>Die automatische Farm</h2>
+  <p><b>Ziel:</b> Die Turtle fliegt über ein Weizenfeld, erntet reifen Weizen, pflanzt neu und bringt die Ernte in eine Truhe.</p>
+  <p><b>Du lernst:</b> Verschachtelte Schleifen, Blöcke untersuchen (<code>inspectDown</code>), Inventar, Endlosschleife mit Pausen.</p>
+  <h3>So gehst du vor</h3>
+  <ol>
+    <li>Leg ein <b>Feld von 5×5</b> mit Ackerland und Weizen an (Wasser in die Nähe!). Gib der Turtle <b>Samen in Slot 1</b>.</li>
+    <li>Die Turtle startet <b>eine Ebene über</b> der Ecke des Feldes. Eine Truhe steht <b>hinter</b> ihr.</li>
+    <li>Schreib zuerst nur die Funktion <code>checkField()</code> und teste sie über einem einzelnen Feld.</li>
+    <li>Dann die Bahnen: vorwärts, am Ende drehen, eine Bahn weiter, zurück (Schlangenlinie).</li>
+    <li>Zum Schluss: zurück zur Startposition, Ernte in die Truhe, 5 Minuten warten, von vorn.</li>
+  </ol>
+  <pre><code>local function checkField()
+  local ok, block = turtle.inspectDown()
+  if ok and block.name == "minecraft:wheat" and block.state.age == 7 then
+    turtle.digDown()       -- harvest (age 7 = ripe)
+    turtle.select(1)       -- seeds
+    turtle.placeDown()     -- plant again
+  end
+end</code></pre>
+  <h3>Aufgaben</h3>
+  <ul class="tasks">
+    <li><label><input type="checkbox" data-id="m3-a1"> <span><b>A1:</b> Die Feldgröße steht als Variable oben im Programm.</span></label></li>
+    <li><label><input type="checkbox" data-id="m3-a2"> <span><b>A2:</b> Nach jeder Runde zeigt die Turtle an, wie viel sie geerntet hat.</span></label></li>
+    <li><label><input type="checkbox" data-id="m3-a3"> <span><b>A3:</b> Hat sie keine Samen mehr, holt sie neue aus einer zweiten Truhe.</span></label></li>
+    <li><label><input type="checkbox" data-id="m3-pro"> <span><b>Profi:</b> Auch Karotten und Kartoffeln erkennen. Tipp: Lass dir mit <code>print(block.name)</code> zeigen, wie die Blöcke heißen.</span></label></li>
+  </ul>
+  <details><summary>Lösungshinweise (erst nach 20 Minuten Selbstversuch!)</summary>
+    <ul>
+      <li>Die Schlangenlinie: Nach jeder Bahn abwechselnd links und rechts drehen. Eine Variable <code>turnLeftNext = true</code> merkt sich die Richtung, nach jeder Bahn <code>turnLeftNext = not turnLeftNext</code>.</li>
+      <li>Zum Abliefern: <code>for s = 2, 16 do turtle.select(s) turtle.drop() end</code> (Slot 1 behält die Samen).</li>
+    </ul>
+  </details>
+  <label class="check milestone"><input type="checkbox" data-id="ms-m3"> <span>Meilenstein: Mission 3 geschafft</span></label>
+</section>
+
+<section id="m4" class="mission">
+  <div class="mission-head"><span>MISSION 4</span><span>Dauer: 1–2 Sitzungen</span></div>
+  <h2>Der Info-Monitor</h2>
+  <p><b>Ziel:</b> Ein großer Bildschirm an der Wand zeigt Spieltag, Uhrzeit und den Inhalt deiner Farm-Truhe.</p>
+  <p><b>Du lernst:</b> Peripheriegeräte, Tabellen durchlaufen, Farben, Bildschirm-Layout.</p>
+  <h3>So gehst du vor</h3>
+  <ol>
+    <li>Stell <b>mehrere Advanced Monitore</b> zusammen (z. B. 3 breit, 2 hoch). Sie verbinden sich zu einem großen Bildschirm.</li>
+    <li>Ein Computer muss den Monitor berühren. Eine Truhe muss den Computer berühren (oder per <b>Wired Modem</b> und Kabel verbunden sein).</li>
+    <li>Starte mit Uhrzeit und Tag (Code unten), dann kommt die Truhe dazu.</li>
+  </ol>
+  <pre><code>local mon = peripheral.find("monitor")
+mon.setTextScale(1)
+
+while true do
+  mon.setBackgroundColor(colors.black)
+  mon.clear()
+  mon.setCursorPos(2, 2)
+  mon.setTextColor(colors.yellow)
+  mon.write("Day " .. os.day())
+  mon.setCursorPos(2, 3)
+  mon.setTextColor(colors.white)
+  mon.write("Time: " .. textutils.formatTime(os.time(), true))
+  sleep(1)
+end</code></pre>
+  <h3>Aufgaben</h3>
+  <ul class="tasks">
+    <li><label><input type="checkbox" data-id="m4-a1"> <span><b>A1:</b> Liste alle Gegenstände der Truhe mit Anzahl auf. Gleiche Gegenstände zusammenzählen!</span></label></li>
+    <li><label><input type="checkbox" data-id="m4-a2"> <span><b>A2:</b> Ein Balkendiagramm: für jeden Gegenstand ein farbiger Balken, je länger, desto mehr.</span></label></li>
+    <li><label><input type="checkbox" data-id="m4-a3"> <span><b>A3:</b> Unter 10 Brot leuchtet die Zeile rot.</span></label></li>
+    <li><label><input type="checkbox" data-id="m4-pro"> <span><b>Profi:</b> Der Monitor ist ein Touchscreen! Finde heraus, was das Ereignis <code>monitor_touch</code> liefert, und bau einen Knopf, der die Seite wechselt.</span></label></li>
+  </ul>
+  <details><summary>Lösungshinweise (erst nach 20 Minuten Selbstversuch!)</summary>
+    <ul>
+      <li><b>A1:</b> Eine Tabelle <code>totals = {}</code>, dann <code>totals[item.name] = (totals[item.name] or 0) + item.count</code>.</li>
+      <li><b>Profi:</b> <code>local event, side, x, y = os.pullEvent("monitor_touch")</code></li>
+    </ul>
+  </details>
+  <label class="check milestone"><input type="checkbox" data-id="ms-m4"> <span>Meilenstein: Mission 4 geschafft</span></label>
+</section>
+
+<section id="m5" class="mission">
+  <div class="mission-head"><span>MISSION 5</span><span>Dauer: 2–3 Sitzungen</span></div>
+  <h2>Die Fernsteuerung</h2>
+  <p><b>Ziel:</b> Mit einem Taschencomputer steuerst du per Funk Tür, Licht und Farm, egal wo du gerade bist.</p>
+  <p><b>Du lernst:</b> Netzwerk-Kommunikation, Nachrichten-Formate, Client und Server. So funktionieren auch Apps und Webseiten.</p>
+  <h3>So gehst du vor</h3>
+  <ol>
+    <li>Bau an deinen Tür-Computer ein <b>Wireless Modem</b> an.</li>
+    <li>Hol dir einen <b>Wireless Pocket Computer</b> (Taschencomputer mit Funk). Rechtsklick in der Hand öffnet ihn.</li>
+    <li>Schreib zuerst den <b>Empfänger</b> (läuft an der Tür), dann den <b>Sender</b> (läuft auf dem Taschencomputer).</li>
+  </ol>
+  <p><b>Empfänger</b> (<code>startup.lua</code> am Tür-Computer):</p>
+  <pre><code>peripheral.find("modem", rednet.open)
+print("Waiting for commands. My ID: " .. os.getComputerID())
+
+while true do
+  local id, command = rednet.receive()
+  print("From " .. id .. ": " .. tostring(command))
+  if command == "open" then
+    redstone.setOutput("left", true)
+  elseif command == "close" then
+    redstone.setOutput("left", false)
+  end
+end</code></pre>
+  <p><b>Sender</b> (auf dem Taschencomputer):</p>
+  <pre><code>peripheral.find("modem", rednet.open)
+write("Command (open/close): ")
+rednet.broadcast(read())</code></pre>
+  <h3>Aufgaben</h3>
+  <ul class="tasks">
+    <li><label><input type="checkbox" data-id="m5-a1"> <span><b>A1:</b> Der Empfänger antwortet mit „OK“ oder „Unknown command“, und der Sender zeigt die Antwort an.</span></label></li>
+    <li><label><input type="checkbox" data-id="m5-a2"> <span><b>A2:</b> Ein Menü auf dem Taschencomputer: 1 = Tür auf, 2 = Tür zu, 3 = Licht an …</span></label></li>
+    <li><label><input type="checkbox" data-id="m5-a3"> <span><b>A3:</b> Sicherheit: Jeder kann „open“ senden! Lass nur Nachrichten von deiner Taschencomputer-ID zu.</span></label></li>
+    <li><label><input type="checkbox" data-id="m5-pro"> <span><b>Profi:</b> Schicke Tabellen statt Text, z. B. <code>{target="door", action="open"}</code>. Warum ist das besser?</span></label></li>
+  </ul>
+  <details><summary>Lösungshinweise (erst nach 20 Minuten Selbstversuch!)</summary>
+    <ul>
+      <li><b>A1:</b> Der Empfänger nutzt <code>rednet.send(id, "OK")</code>, der Sender <code>rednet.receive(3)</code> (wartet max. 3 Sekunden).</li>
+      <li><b>A3:</b> <code>if id == 7 then … end</code>, wobei 7 die ID deines Taschencomputers ist.</li>
+    </ul>
+  </details>
+  <label class="check milestone"><input type="checkbox" data-id="ms-m5"> <span>Meilenstein: Mission 5 geschafft</span></label>
+</section>
+
+<section id="m6" class="mission">
+  <div class="mission-head"><span>MISSION 6</span><span>Dauer: 2–3 Sitzungen</span></div>
+  <h2>Echte Daten im Spiel</h2>
+  <p><b>Ziel:</b> Dein Monitor im Spiel zeigt Daten aus der echten Welt, zum Beispiel das aktuelle Wetter in deiner Stadt.</p>
+  <p><b>Du lernst:</b> Internet-Schnittstellen (APIs), JSON-Daten, Fehlerbehandlung, wenn etwas nicht klappt.</p>
+  <h3>So gehst du vor</h3>
+  <ol>
+    <li>Öffne im Browser diese Adresse und schau dir die Antwort an:<br><a class="mono" href="https://api.open-meteo.com/v1/forecast?latitude=52.52&longitude=13.41&current=temperature_2m" target="_blank" rel="noopener">https://api.open-meteo.com/v1/forecast?latitude=52.52&amp;longitude=13.41&amp;current=temperature_2m</a></li>
+    <li>Das ist <b>JSON</b>, ein Datenformat, das fast alle Programme im Internet benutzen.</li>
+    <li>Hol die Daten im Spiel ab und zeig die Temperatur an (Code unten). Andere Stadt? Ändere die Koordinaten.</li>
+  </ol>
+  <pre><code>local url = "https://api.open-meteo.com/v1/forecast"
+  .. "?latitude=52.52&amp;longitude=13.41"
+  .. "&amp;current=temperature_2m"
+local response = http.get(url)
+if not response then
+  print("No connection!")
+  return
+end
+local data = textutils.unserialiseJSON(response.readAll())
+response.close()
+print("Berlin: " .. data.current.temperature_2m .. " degrees")</code></pre>
+  <div class="note tip"><b>Hinweis</b><p>Falls <code>http.get</code> „No connection“ meldet: In Singleplayer ist HTTP meist erlaubt. Auf Servern kann es in der Konfiguration von CC: Tweaked gesperrt sein.</p></div>
+  <h3>Aufgaben</h3>
+  <ul class="tasks">
+    <li><label><input type="checkbox" data-id="m6-a1"> <span><b>A1:</b> Die Temperatur erscheint groß auf dem Monitor und wird alle 10 Minuten aktualisiert.</span></label></li>
+    <li><label><input type="checkbox" data-id="m6-a2"> <span><b>A2:</b> Füge Wind oder Regen hinzu. Tipp: Lies die Dokumentation auf open-meteo.com.</span></label></li>
+    <li><label><input type="checkbox" data-id="m6-a3"> <span><b>A3:</b> Wenn es in echt regnet, lässt dein Computer es im Spiel regnen (geht nur mit einem Command Computer, siehe Mission 7).</span></label></li>
+    <li><label><input type="checkbox" data-id="m6-pro"> <span><b>Eigenes Projekt:</b> Denk dir selbst etwas aus! Ideen: Snake auf dem Monitor, mehrere Turtles teilen sich ein Bergbaugebiet, ein Chat zwischen Computern.</span></label></li>
+  </ul>
+  <label class="check milestone"><input type="checkbox" data-id="ms-m6"> <span>Meilenstein: Mission 6 geschafft</span></label>
+</section>
+
+<section id="m7" class="mission">
+  <div class="mission-head"><span>MISSION 7</span><span>Dauer: mehrere Wochenenden</span></div>
+  <h2>Die Aufnahmeprüfung</h2>
+  <p><b>Ziel:</b> Neue Spieler auf deinem Server müssen erst einen Rätsel-Parcours lösen, bevor sie richtig mitspielen dürfen.</p>
+  <p><b>Du lernst:</b> Größere Projekte planen, mehrere Programme zusammenspielen lassen, Rechte und Sicherheit.</p>
+  <h3>So gehst du vor</h3>
+  <ol>
+    <li>Plane auf Papier: Wie viele Stationen? Welche Rätsel? Was passiert bei einer falschen Antwort?</li>
+    <li>Neue Spieler starten im <b>Abenteuermodus</b> (sie können nichts abbauen) in einem geschlossenen Startbereich.</li>
+    <li>Jede Station ist eine Variante deiner <b>Passwort-Tür</b> aus Mission 1, nur mit Rätselfrage.</li>
+    <li>Am Ende steht ein <b>Command Computer</b>. Er darf Spielbefehle ausführen und gibt dem Spieler den Überlebensmodus. Er funktioniert nur, wenn auf dem Server Befehlsblöcke erlaubt sind (<code>enable-command-block=true</code>), und kann nur von Admins gesetzt werden.</li>
+    <li>Teste den Parcours mit einem Freund, bevor er „live“ geht.</li>
+  </ol>
+  <pre><code>-- Last station: Command Computer
+print("Congratulations! You solved all the riddles.")
+commands.exec("gamemode survival @p")   -- @p = nearest player
+commands.exec("tp @p 100 70 100")       -- teleport into the main world</code></pre>
+  <h3>Ideen für Rätsel</h3>
+  <ul>
+    <li><b>Logik:</b> „Ich habe Städte, aber keine Häuser, Wälder, aber keine Bäume. Was bin ich?“ (eine Karte)</li>
+    <li><b>Mathe:</b> Zufallsaufgabe mit <code>math.random(1, 20)</code>, jedes Mal anders.</li>
+    <li><b>Minecraft-Wissen:</b> „Wie viele Obsidianblöcke braucht ein Netherportal mindestens?“</li>
+    <li><b>Redstone:</b> Drei Hebel. Nur die richtige Kombination öffnet die Tür (<code>redstone.getInput</code>).</li>
+    <li><b>Programmieren:</b> Der Spieler muss eine Zeile Lua eintippen, die richtig rechnet.</li>
+  </ul>
+  <label class="check milestone"><input type="checkbox" data-id="ms-m7"> <span>Meilenstein: Mission 7 geschafft</span></label>
+</section>
+
+<section id="github">
+  <h2>9 · Mit Freunden: GitHub</h2>
+  <p>Auf <b>GitHub</b> speicherst du deine Programme mit allen Versionen. Deine Freunde können sie herunterladen, verbessern und dir Änderungen vorschlagen. Jeder spielt in seiner eigenen Welt, ihr braucht <b>keinen Server</b>.</p>
+  <h3>Einrichten (einmalig)</h3>
+  <ol>
+    <li>In <b>GitHub Desktop</b>: <b>File → New Repository</b>, Name <code>cc-programs</code>, Ordner wählen.</li>
+    <li>Deine <code>.lua</code>-Dateien in diesen Ordner legen.</li>
+    <li>Unten links eine Beschreibung schreiben (z. B. „Tunnel-Programm“) → <b>Commit</b> → <b>Publish repository</b>.</li>
+    <li>Auf github.com unter <b>Settings → Collaborators</b> deine Freunde einladen.</li>
+  </ol>
+  <h3>Programme direkt ins Spiel laden</h3>
+  <p>Auf GitHub die Datei öffnen, auf <b>Raw</b> klicken, Adresse kopieren. Im Spiel:</p>
+  <pre><code>wget https://raw.githubusercontent.com/YOURNAME/cc-programs/main/tunnel.lua tunnel</code></pre>
+  <h3>Zusammenarbeiten wie Profis</h3>
+  <div class="table-wrap"><table>
+    <tr><th>Begriff</th><th>Bedeutung</th></tr>
+    <tr><td><b>Commit</b></td><td>Ein gespeicherter Zwischenstand mit Beschreibung. Lieber oft und klein!</td></tr>
+    <tr><td><b>Push / Pull</b></td><td>Deine Commits hochladen / die deiner Freunde herunterladen</td></tr>
+    <tr><td><b>Branch</b></td><td>Eine Arbeitskopie für eine neue Idee, ohne das Funktionierende zu stören</td></tr>
+    <tr><td><b>Pull Request</b></td><td>Vorschlag: „Bitte übernimm meine Änderung.“ Ein anderer schaut sie sich vorher an</td></tr>
+    <tr><td><b>Issue</b></td><td>Ein Fehler oder eine Idee als Aufgabe, z. B. „Turtle bleibt an Lava hängen“</td></tr>
+  </table></div>
+  <div class="note warn"><b>Achtung</b>
+    <p>Jede Welt ist anders: Bei dir steht die Truhe links, bei deinem Freund rechts. Schreib solche Einstellungen <b>oben ins Programm als Variablen</b>, oder in eine eigene Datei <code>config.lua</code>. So passt jeder nur die Einstellungen an, nicht den ganzen Code.</p>
+    <p>Ein öffentliches Repository kann jeder sehen. Keine echten Namen, Adressen oder Passwörter hineinschreiben!</p></div>
+  <label class="check milestone"><input type="checkbox" data-id="ms-github"> <span>Meilenstein: Erster Commit auf GitHub</span></label>
+  <label class="check milestone"><input type="checkbox" data-id="ms-friend"> <span>Meilenstein: Ein Freund hat eins meiner Programme benutzt</span></label>
+</section>
+
+<section id="server">
+  <h2>10 · Der eigene Server (später)</h2>
+  <p>Ein Server ist eine Welt, die <b>ständig läuft</b>. Deine Turtles arbeiten weiter, auch wenn niemand spielt, und alle Freunde treffen sich in derselben Welt.</p>
+  <ul>
+    <li><b>Software:</b> ein <b>Fabric-Server</b> mit denselben Mods wie im Launcher (CC: Tweaked, Fabric API).</li>
+    <li><b>Alle Mitspieler</b> brauchen dieselbe Minecraft-Version und dieselben Mods. Am einfachsten: die Prism-Instanz als Modpack exportieren und weitergeben.</li>
+    <li><b>Zugang:</b> Whitelist einschalten (<code>whitelist on</code>, <code>whitelist add Name</code>). Verbindung z. B. über Tailscale oder playit.gg. Das richtest du mit einem Erwachsenen ein.</li>
+    <li><b>Schutz:</b> tägliche Backups. Mods wie <b>Ledger</b> (macht Zerstörung rückgängig) und <b>Open Parties and Claims</b> (Grundstücksschutz).</li>
+    <li><b>Dann:</b> Mission 7 bauen, die Aufnahmeprüfung für neue Spieler.</li>
+  </ul>
+</section>
+
+<section id="checkliste">
+  <h2>Fortschritts-Checkliste</h2>
+  <p>Hier siehst du alle Meilensteine auf einen Blick. Sie sind mit den Häkchen im Kurs verbunden.</p>
+  <div id="checklist" class="table-wrap"></div>
+  <div class="note warn"><b>Und danach?</b>
+    <p>Du kannst jetzt programmieren. Wirklich. Die Konzepte (Variablen, Schleifen, Funktionen, Tabellen, Netzwerke, APIs) sind in jeder Sprache gleich.</p>
+    <p>Nächste Schritte: <b>Python</b> (Schule, Studium, Datenanalyse, KI), ein <b>Raspberry Pi</b> mit echten LEDs und Sensoren, oder eigene <b>Minecraft-Mods in Java</b>.</p></div>
+  <p><button id="reset" class="btn">Fortschritt zurücksetzen</button></p>
+</section>
+
+<footer>Programmieren lernen mit ComputerCraft · Lernseite zum Lernheft</footer>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
